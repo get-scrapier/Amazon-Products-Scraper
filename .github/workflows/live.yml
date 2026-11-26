@@ -1,0 +1,19 @@
+# Weekly real call against the live API, so the "tests" badge proves the scraper
+# still works. Needs repo secret SCRAPIER_API_KEY. Costs one request per run.
+name: live check
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python examples/scrape_product.py https://www.amazon.com/dp/B0CX23V2ZK
+        env:
+          SCRAPIER_API_KEY: ${{ secrets.SCRAPIER_API_KEY }}
